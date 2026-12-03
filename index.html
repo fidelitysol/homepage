@@ -89,7 +89,8 @@ nav.gnb a:hover{color:#1A5FD0}
 .numbers b{display:block;font-size:44px;font-weight:900;color:#002855;line-height:1}
 .numbers b small{font-size:20px}
 .numbers b mark{background:#E3EDFC;color:#1A5FD0;padding:0 8px;border-radius:6px}
-.numbers span{display:block;margin-top:8px;font-size:15px;color:#64748B}
+.numbers>.wrap>div>span{display:block;margin-top:8px;font-size:15px;color:#64748B}
+.numbers .count{font-variant-numeric:tabular-nums}
 
 /* why */
 .why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px;border-top:2px solid #002855}
@@ -160,6 +161,54 @@ footer a{color:#CBD8EC}
 .float .blue em{font-style:normal;background:#fff;color:#1A5FD0;border-radius:999px;padding:8px 10px;font-size:13px}
 .no-kakao .kakao{display:none!important}
 
+
+/* ===== motion ===== */
+header{transition:box-shadow .25s}
+header.scrolled{box-shadow:0 6px 24px rgba(0,40,85,.08)}
+.hero .kb{animation:kb 22s ease-in-out infinite alternate;transform-origin:30% 50%}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12) translateX(-2%)}}
+.glow{position:absolute;z-index:1;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:.55}
+.g1{width:420px;height:420px;background:#1A5FD0;right:8%;top:-120px;animation:fl 12s ease-in-out infinite alternate}
+.g2{width:320px;height:320px;background:#2F7BF0;left:30%;bottom:-160px;opacity:.35;animation:fl 15s ease-in-out infinite alternate-reverse}
+@keyframes fl{from{transform:translate(0,0)}to{transform:translate(-60px,50px)}}
+.enter>*{opacity:0;transform:translateY(24px);animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
+.enter>*:nth-child(1){animation-delay:.1s}.enter>*:nth-child(2){animation-delay:.25s}.enter>*:nth-child(3){animation-delay:.45s}.enter>*:nth-child(4){animation-delay:.6s}
+.enter-r{opacity:0;transform:translateX(40px);animation:upr .9s .5s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes upr{to{opacity:1;transform:none}}
+.hero h1 s.strike{text-decoration:none;position:relative;display:inline-block}
+.hero h1 s.strike:after{content:"";position:absolute;left:-4px;right:-4px;top:54%;height:6px;border-radius:3px;background:#5B8DEF;transform:scaleX(0);transform-origin:left;animation:strike .6s 1.3s ease-out forwards}
+@keyframes strike{to{transform:scaleX(1)}}
+.checks li{opacity:0;transform:translateX(-12px);animation:up .5s ease-out forwards}
+.checks li:nth-child(1){animation-delay:.9s}.checks li:nth-child(2){animation-delay:1.05s}.checks li:nth-child(3){animation-delay:1.2s}
+.rv,.rv-group>*{opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in,.rv-group.in>*{opacity:1;transform:none}
+.rv-group.in>*:nth-child(2){transition-delay:.1s}.rv-group.in>*:nth-child(3){transition-delay:.2s}.rv-group.in>*:nth-child(4){transition-delay:.3s}.rv-group.in>*:nth-child(5){transition-delay:.4s}.rv-group.in>*:nth-child(6){transition-delay:.5s}
+.why-grid>div{transition:background .25s}
+.why-grid>div:hover .no{color:#1A5FD0}
+.why-grid .no{transition:color .3s}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:#F8FAFD}
+tbody tr:hover td:last-child{background:#DCE8FB}
+.step-list li{transition:transform .25s,background .25s,border-color .25s}
+.step-list li:hover{transform:translateY(-6px);background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3)}
+.step-list li.first:hover{background:#2F7BF0}
+.hosp>span{transition:background .2s}
+.hosp>span:hover{background:rgba(255,255,255,.18)}
+.faq-item{transition:box-shadow .25s,background .25s}
+.faq-item:hover{background:#EEF3FA}
+.faq-item.open{background:#fff;box-shadow:0 10px 30px rgba(0,40,85,.08)}
+.faq-item i{transition:transform .3s}
+.faq-item.open i{transform:rotate(180deg)}
+.btn,.float a{position:relative;overflow:hidden}
+.submit:after,.final .dark:after,.float .blue:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:shine 3.6s 2s ease-in-out infinite}
+@keyframes shine{0%{left:-60%}35%,100%{left:130%}}
+.float .blue{animation:pulse 2.6s 3s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(26,95,208,.45)}70%{box-shadow:0 0 0 16px rgba(26,95,208,0)}100%{box-shadow:0 0 0 0 rgba(26,95,208,0)}}
+.form-card{transition:box-shadow .3s}
+.form-card:focus-within{box-shadow:0 24px 70px rgba(26,95,208,.45)}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.enter>*,.enter-r,.checks li,.rv,.rv-group>*{opacity:1!important;transform:none!important}.hero h1 s.strike:after{transform:scaleX(1)}}
+
 /* tablet / mobile */
 @media (max-width:1080px){
   nav.gnb{display:none}
@@ -217,11 +266,12 @@ footer a{color:#CBD8EC}
 
 <main>
 <section class="hero" id="top">
-<img src="assets/hero.jpg" alt="" aria-hidden="true">
+<img class="kb" src="assets/hero.jpg" alt="" aria-hidden="true">
+<span class="glow g1" aria-hidden="true"></span><span class="glow g2" aria-hidden="true"></span>
 <div class="wrap">
-<div class="hero-copy">
-<div class="hero-badges"><span class="pill">상담 · 진단 100% 무료</span><span>병의원 수액 처방 컨설팅</span></div>
-<h1>수액 처방,<br>아직도 <s>감</s>으로<br>하고 계신가요?</h1>
+<div class="hero-copy enter">
+<div class="hero-badges"><span>병의원 수액 처방 컨설팅</span></div>
+<h1>수액 처방,<br>아직도 <s class="strike">감</s>으로<br>하고 계신가요?</h1>
 <p class="hero-desc">피델리티 솔루션은 치료 목적의 수액 처방을 심사 기준과 실손 청구 기준에 맞게 다시 설계합니다.</p>
 <ul class="checks">
 <li><i>✓</i>병원은 환수 걱정 없는 안전한 매출</li>
@@ -230,10 +280,9 @@ footer a{color:#CBD8EC}
 </ul>
 </div>
 
-<form class="form-card" id="consult" aria-label="무료 상담 신청" novalidate>
+<form class="form-card enter-r" id="consult" aria-label="무료 상담 신청" novalidate>
 <div class="form-head">
 <div><p class="k">처방 구조 진단</p><p class="t">무료 상담 신청</p></div>
-<span class="stamp" aria-hidden="true">무료</span>
 </div>
 <div class="form-body">
 <label class="f">병원명 · 성함 *<input type="text" name="병원명_성함" placeholder="○○정형외과 · 홍길동 원장" required></label>
@@ -241,8 +290,8 @@ footer a{color:#CBD8EC}
 <label class="f">진료과목<input type="text" name="진료과목" placeholder="정형외과, 통증의학과 등"></label>
 <label class="f">궁금하신 점 (선택)<textarea name="문의내용" rows="2" placeholder="현재 처방 방식이나 궁금한 점"></textarea></label>
 <div class="agree"><input type="checkbox" id="agree" required><label for="agree">상담을 위한 개인정보 수집·이용에 동의합니다. <button type="button" id="privacyBtn" aria-expanded="false" aria-controls="privacy">내용 보기</button></label></div>
-<div class="privacy" id="privacy">수집 항목: 병원명, 성함, 연락처, 진료과목, 문의 내용<br>이용 목적: 상담 신청 확인 및 회신<br>보유 기간: 상담 완료 후 1년 (요청 시 즉시 삭제)<br>동의를 거부할 수 있으나, 거부 시 상담 신청이 어렵습니다.</div>
-<button type="submit" class="btn submit">무료로 진단받기 →</button>
+<div class="privacy" id="privacy">수집 항목: 병원명, 성함, 연락처, 진료과목, 문의 내용<br>이용 목적: 상담 신청 확인 및 회신<br>보유 기간: 상담 완료 후 1년 (요청 시 즉시 삭제)<br>처리 위탁: 신청 내용은 메일 발송 서비스(FormSubmit)를 거쳐 전달됩니다.<br>동의를 거부할 수 있으나, 거부 시 상담 신청이 어렵습니다.</div>
+<button type="submit" class="btn submit">진단 상담 신청하기 →</button>
 <p class="form-msg" id="formMsg" role="status"></p>
 <p class="form-note">대표 컨설턴트가 직접 연락드려요 · <a href="tel:01075274540">010-7527-4540</a></p>
 </div>
@@ -250,16 +299,16 @@ footer a{color:#CBD8EC}
 </div>
 </section>
 
-<div class="numbers" aria-label="도입 현황"><div class="wrap">
-<div><b>13<small>곳</small></b><span>계약 완료 병원</span></div>
-<div><b>3<small>곳</small></b><span>계약 진행 중</span></div>
-<div><b>3<small>종</small></b><span>주요 EMR 호환</span></div>
-<div><b><mark>무료</mark></b><span>처방 구조 진단 상담</span></div>
+<div class="numbers" aria-label="도입 현황"><div class="wrap rv-group">
+<div><b><span class="count" data-to="13">13</span><small>곳</small></b><span>계약 완료 병원</span></div>
+<div><b><span class="count" data-to="3">3</span><small>곳</small></b><span>계약 진행 중</span></div>
+<div><b><span class="count" data-to="3">3</span><small>종</small></b><span>주요 EMR 호환</span></div>
+<div><b><span class="count" data-to="6">6</span><small>곳</small></b><span>상담 요청 병원</span></div>
 </div></div>
 
 <section id="why"><div class="wrap">
-<h2 class="h2">왜 지금 처방 구조를<br>바꿔야 하나요?</h2>
-<div class="why-grid">
+<h2 class="h2 rv">왜 지금 처방 구조를<br>바꿔야 하나요?</h2>
+<div class="why-grid rv-group">
 <div><p class="no">01</p><h3>심평원 집중 환수</h3><p>급여·비급여 혼합 처방의 치료 목적과 사용 근거를 엄격히 심사합니다. 지금은 괜찮아도 1년 뒤는 모릅니다.</p></div>
 <div><p class="no">02</p><h3>5세대 실손 · 관리급여</h3><p>도수·체외충격파·일부 주사 치료의 보험 기준이 강화되며 예약 감소와 환자 이탈이 늘고 있습니다.</p></div>
 <div><p class="no">03</p><h3>보험 기준으로 고르는 환자</h3><p>환자들은 보험 적용 여부를 보고 치료를 선택합니다. 치료 목적이 맞다면 환자도 돌려받아야 합니다.</p></div>
@@ -267,8 +316,8 @@ footer a{color:#CBD8EC}
 </div></section>
 
 <section class="compare" id="compare"><div class="wrap">
-<h2 class="h2">피델리티를 만나면<br>무엇이 달라지나요?</h2>
-<div class="table-box">
+<h2 class="h2 rv">피델리티를 만나면<br>무엇이 달라지나요?</h2>
+<div class="table-box rv">
 <table>
 <thead><tr><th scope="col">항목</th><th scope="col">지금 (감으로 하는 처방)</th><th scope="col">피델리티 IV 솔루션</th></tr></thead>
 <tbody>
@@ -284,8 +333,8 @@ footer a{color:#CBD8EC}
 </div></section>
 
 <section class="steps" id="steps"><div class="wrap">
-<h2 class="h2">무료 상담부터 직원 교육까지</h2>
-<ol class="step-list">
+<h2 class="h2 rv">무료 상담부터 직원 교육까지</h2>
+<ol class="step-list rv-group">
 <li class="first"><span>STEP 01 · 무료</span><b>무료 방문 상담</b></li>
 <li><span>STEP 02</span><b>IVNT 진단 및 논의</b></li>
 <li><span>STEP 03</span><b>프로토콜 구성</b></li>
@@ -293,7 +342,7 @@ footer a{color:#CBD8EC}
 <li><span>STEP 05</span><b>원장님 안내 · 직원 교육</b></li>
 <li><span>STEP 06</span><b>서류 · 홍보 자료 제공</b></li>
 </ol>
-<div class="hosp">
+<div class="hosp rv">
 <b>도입 병원</b>
 <span>반월당역 외과</span><span>명덕역 신경외과</span><span>상인역 마취통증의학과</span><span>만촌역 마취통증의학과</span><span>죽전역 재활의학과</span><span>이수역 정형외과</span><span>당산역 정형외과</span><span>산성역 내과</span>
 <em>외 대구·서울·경기 총 13곳</em>
@@ -301,8 +350,8 @@ footer a{color:#CBD8EC}
 </div></section>
 
 <section class="faq" id="faq"><div class="wrap">
-<h2 class="h2">자주 묻는<br>질문</h2>
-<div class="faq-list">
+<h2 class="h2 rv">자주 묻는<br>질문</h2>
+<div class="faq-list rv-group">
 <div class="faq-item open"><button type="button" aria-expanded="true">상담 비용이 정말 무료인가요?<i>−</i></button><p>네. 현재 처방 구조를 함께 점검하는 상담은 무료입니다. 부담 없이 신청해 주세요.</p></div>
 <div class="faq-item"><button type="button" aria-expanded="false">수액 치료도 실손보험 청구가 되나요?<i>+</i></button><p>치료 목적에 맞는 처방이라면 가능합니다. 병명, 치료 목적, 적응증에 맞게 처방을 세팅하면 환자는 정당하게 보장받고 병원은 안전하게 진료 구조를 유지할 수 있습니다.</p></div>
 <div class="faq-item"><button type="button" aria-expanded="false">우리 병원 EMR에서도 쓸 수 있나요?<i>+</i></button><p>의사랑, 이지스(eghis), 비트U차트 등 주요 의료전산시스템과 호환됩니다. 그 외 EMR은 상담 때 확인해 드립니다.</p></div>
@@ -311,10 +360,10 @@ footer a{color:#CBD8EC}
 </div></section>
 
 <section class="final"><div class="wrap">
-<span class="pill">무료 상담</span>
-<h2>기준은 이미 바뀌고 있습니다.<br>먼저 준비하는 병원이 앞서갑니다.</h2>
-<div class="btns">
-<a class="btn dark" href="#top">무료 상담 신청하기 →</a>
+<span class="pill">CONTACT</span>
+<h2 class="rv">기준은 이미 바뀌고 있습니다.<br>먼저 준비하는 병원이 앞서갑니다.</h2>
+<div class="btns rv">
+<a class="btn dark" href="#top">상담 신청하기 →</a>
 <a class="btn line" href="tel:01075274540">전화 010-7527-4540</a>
 </div>
 </div></section>
@@ -327,12 +376,12 @@ footer a{color:#CBD8EC}
 
 <div class="float">
 <a class="kakao" href="#" data-kakao target="_blank" rel="noopener">카카오톡 문의</a>
-<a class="blue" href="#top">무료 상담 신청</a>
+<a class="blue" href="#top">상담 신청</a>
 </div>
 
 <script>
 /* ===== 설정: 여기 두 줄만 바꾸면 돼요 ===== */
-var FORMSPREE_URL = '';   // 예: 'https://formspree.io/f/xxxxxxx'
+var FORM_URL = 'https://formsubmit.co/ajax/fidelity4540@gmail.com';   // 상담 신청을 받을 메일
 var KAKAO_URL = '';       // 예: 'https://pf.kakao.com/_xxxxx/chat'
 /* ======================================== */
 
@@ -342,6 +391,17 @@ else { document.body.classList.add('no-kakao'); }
 document.querySelectorAll('a[href="#top"]').forEach(function(a){
   a.addEventListener('click', function(){ setTimeout(function(){ var i=document.querySelector('#consult input'); if(i) i.focus({preventScroll:true}); }, 500); });
 });
+
+
+/* header shadow */
+var hd=document.querySelector('header');
+addEventListener('scroll',function(){ hd.classList.toggle('scrolled', scrollY>10); },{passive:true});
+/* reveal + count-up */
+function countUp(el){ var to=+el.dataset.to, t0=null; function f(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/1200,1); el.textContent=Math.round(to*(1-Math.pow(1-p,3))); if(p<1)requestAnimationFrame(f); } el.textContent='0'; requestAnimationFrame(f); }
+if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); e.target.querySelectorAll('.count').forEach(countUp); io.unobserve(e.target); } }); },{threshold:.15, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv,.rv-group').forEach(function(el){ io.observe(el); });
+} else { document.querySelectorAll('.rv,.rv-group').forEach(function(el){ el.classList.add('in'); }); }
 
 document.querySelectorAll('.faq-item button').forEach(function(b){
   b.addEventListener('click', function(){
@@ -362,17 +422,17 @@ form.addEventListener('submit', function(e){
   if(!/^[0-9\-\s]{9,14}$/.test(tel)){ say('연락처를 정확히 입력해 주세요.'); form.elements['연락처'].focus(); return; }
   if(!document.getElementById('agree').checked){ say('개인정보 수집·이용에 동의해 주세요.'); return; }
   var data=new FormData(form);
-  if(!FORMSPREE_URL){
+  if(!FORM_URL){
     var body=''; data.forEach(function(v,k){ body+=k+': '+v+'\n'; });
-    location.href='mailto:fidelity4540@gmail.com?subject='+encodeURIComponent('[홈페이지 무료 상담 신청] '+name)+'&body='+encodeURIComponent(body);
+    location.href='mailto:fidelity4540@gmail.com?subject='+encodeURIComponent('[홈페이지 상담 신청] '+name)+'&body='+encodeURIComponent(body);
     return;
   }
   var btn=form.querySelector('.submit'); btn.disabled=true; btn.textContent='보내는 중…';
-  data.append('_subject','[홈페이지 무료 상담 신청] '+name);
-  fetch(FORMSPREE_URL,{method:'POST',body:data,headers:{'Accept':'application/json'}})
-    .then(function(r){ if(!r.ok) throw 0; form.reset(); say('신청이 접수됐어요. 대표 컨설턴트가 곧 연락드릴게요.', true); })
+  data.append('_subject','[홈페이지 상담 신청] '+name); data.append('_template','table'); data.append('_captcha','false');
+  fetch(FORM_URL,{method:'POST',body:data,headers:{'Accept':'application/json'}})
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){ if(j && (j.success===false || j.success==='false')) throw 0; form.reset(); say('신청이 접수됐어요. 대표 컨설턴트가 곧 연락드릴게요.', true); })
     .catch(function(){ say('전송에 실패했어요. 010-7527-4540으로 전화 주세요.'); })
-    .finally(function(){ btn.disabled=false; btn.textContent='무료로 진단받기 →'; });
+    .finally(function(){ btn.disabled=false; btn.textContent='진단 상담 신청하기 →'; });
 });
 </script>
 </body>
