@@ -122,16 +122,13 @@ tbody td:last-child{font-weight:700;background:#EEF3FA}
 .step-list li{display:flex;flex-direction:column;gap:14px;padding:26px 22px;border-radius:16px;min-height:150px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
 .step-list li span{font-size:13px;font-weight:800;color:#8DB6F5}
 .step-list li b{font-size:18px;font-weight:800;line-height:1.4}
-.step-list li.first{background:#1A5FD0;color:#fff;border-color:#1A5FD0}
-.step-list li.first span{color:#DCE8FB}
-.hosp{margin-top:48px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .hosp>b{font-size:15px;color:#8DB6F5;margin-right:8px}
 .hosp>span{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600}
 .hosp>em{font-style:normal;font-size:14px;color:#8FA3C2}
 
 /* faq */
 .faq .wrap{display:flex;flex-wrap:wrap;gap:48px}
-.faq .h2{flex:1 1 280px}
+.faq-title{flex:1 1 280px}
 .faq-list{flex:999 1 600px;min-width:0;display:flex;flex-direction:column;gap:12px}
 .faq-item{background:#F4F7FB;border-radius:16px}
 .faq-item button{width:100%;background:none;border:0;padding:24px 28px;display:flex;justify-content:space-between;gap:16px;align-items:center;cursor:pointer;text-align:left;font-size:18px;font-weight:700;color:#0F172A}
@@ -190,9 +187,7 @@ header.scrolled{box-shadow:0 6px 24px rgba(0,40,85,.08)}
 tbody tr{transition:background .2s}
 tbody tr:hover{background:#F8FAFD}
 tbody tr:hover td:last-child{background:#DCE8FB}
-.step-list li{transition:transform .25s,background .25s,border-color .25s}
-.step-list li:hover{transform:translateY(-6px);background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3)}
-.step-list li.first:hover{background:#2F7BF0}
+.step-list li:hover{border-color:rgba(255,255,255,.5)}
 .hosp>span{transition:background .2s}
 .hosp>span:hover{background:rgba(255,255,255,.18)}
 .faq-item{transition:box-shadow .25s,background .25s}
@@ -207,7 +202,52 @@ tbody tr:hover td:last-child{background:#DCE8FB}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(26,95,208,.45)}70%{box-shadow:0 0 0 16px rgba(26,95,208,0)}100%{box-shadow:0 0 0 0 rgba(26,95,208,0)}}
 .form-card{transition:box-shadow .3s}
 .form-card:focus-within{box-shadow:0 24px 70px rgba(26,95,208,.45)}
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.enter>*,.enter-r,.checks li,.rv,.rv-group>*{opacity:1!important;transform:none!important}.hero h1 s.strike:after{transform:scaleX(1)}}
+
+/* ===== decoration v2 ===== */
+.eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-size:14px;font-weight:800;letter-spacing:.14em;color:#1A5FD0}
+.eyebrow:before{content:"";width:0;height:2px;background:currentColor;transition:width .8s .2s cubic-bezier(.2,.7,.2,1)}
+.eyebrow.in:before{width:36px}
+.eyebrow.light{color:#8DB6F5}
+.grad{background:linear-gradient(90deg,#002855,#1A5FD0 55%,#2F7BF0);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.gnb a{position:relative;padding:6px 0}
+nav.gnb a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#1A5FD0;transform:scaleX(0);transition:transform .25s}
+nav.gnb a:hover:after{transform:scaleX(1)}
+.dots{position:absolute;inset:0;z-index:1;background-image:radial-gradient(rgba(141,182,245,.22) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 75%);mask-image:linear-gradient(90deg,transparent 30%,#000 75%);pointer-events:none}
+.why-grid{position:relative;border-top-color:#E2E8F0}
+.why-grid:before{content:"";position:absolute;left:0;top:-2px;height:2px;width:100%;background:linear-gradient(90deg,#002855,#2F7BF0);transform:scaleX(0);transform-origin:left;transition:transform 1.2s .2s cubic-bezier(.2,.7,.2,1)}
+.why-grid.in:before{transform:scaleX(1)}
+.why-grid>div:hover .no{background:linear-gradient(135deg,#1A5FD0,#5B8DEF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.steps{position:relative;overflow:hidden;background:radial-gradient(900px 400px at 85% 0%,rgba(47,123,240,.35),transparent 70%),#002855}
+.steps:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
+.steps .wrap{position:relative}
+.step-list li{transition:transform .45s cubic-bezier(.2,.7,.2,1),background .45s,border-color .45s,color .45s,box-shadow .45s}
+.step-list li span{transition:color .45s}
+.step-list li.on{background:#fff;color:#002855;border-color:#fff;transform:translateY(-8px);box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.step-list li.on span{color:#1A5FD0}
+.step-list li.done{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28)}
+.step-bar{margin-top:28px;height:4px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
+.step-bar i{display:block;height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,#5B8DEF,#fff);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.hosp{margin-top:56px;display:block}
+.hosp-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin-bottom:18px}
+.hosp-head b{font-size:15px;color:#8DB6F5}
+.hosp-head em{font-style:normal;font-size:14px;color:#8FA3C2}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;width:max-content;animation:marq 32s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.set{display:flex;gap:14px;padding-right:14px}
+.set span{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:12px 22px;font-size:16px;font-weight:700;transition:background .2s}
+.set span:hover{background:rgba(255,255,255,.18)}
+.set small{font-size:12px;font-weight:800;color:#002855;background:#8DB6F5;border-radius:999px;padding:3px 8px}
+@keyframes marq{to{transform:translateX(-50%)}}
+.final{position:relative;overflow:hidden;background:linear-gradient(120deg,#EAF1FC,#F7FAFF 40%,#DCE8FB 70%,#EAF1FC);background-size:300% 300%;animation:bgmove 14s ease-in-out infinite}
+@keyframes bgmove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.final:before,.final:after{content:"";position:absolute;border-radius:50%;border:1.5px solid rgba(26,95,208,.15);pointer-events:none}
+.final:before{width:520px;height:520px;left:-180px;top:-260px}
+.final:after{width:380px;height:380px;right:-120px;bottom:-200px}
+.final .wrap{position:relative;z-index:1}
+@media (max-width:760px){.dots{-webkit-mask-image:none;mask-image:none;opacity:.5}.set span{padding:10px 16px;font-size:14px}}
+
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.enter>*,.enter-r,.checks li,.rv,.rv-group>*{opacity:1!important;transform:none!important}.eyebrow:before{width:36px}.why-grid:before{transform:scaleX(1)}.marquee{overflow-x:auto}.hero h1 s.strike:after{transform:scaleX(1)}}
 
 /* tablet / mobile */
 @media (max-width:1080px){
@@ -267,7 +307,7 @@ tbody tr:hover td:last-child{background:#DCE8FB}
 <main>
 <section class="hero" id="top">
 <img class="kb" src="assets/hero.jpg" alt="" aria-hidden="true">
-<span class="glow g1" aria-hidden="true"></span><span class="glow g2" aria-hidden="true"></span>
+<span class="dots" aria-hidden="true"></span><span class="glow g1" aria-hidden="true"></span><span class="glow g2" aria-hidden="true"></span>
 <div class="wrap">
 <div class="hero-copy enter">
 <div class="hero-badges"><span>병의원 수액 처방 컨설팅</span></div>
@@ -307,7 +347,8 @@ tbody tr:hover td:last-child{background:#DCE8FB}
 </div></div>
 
 <section id="why"><div class="wrap">
-<h2 class="h2 rv">왜 지금 처방 구조를<br>바꿔야 하나요?</h2>
+<p class="eyebrow rv">WHY NOW</p>
+<h2 class="h2 rv">왜 지금 처방 구조를<br><span class="grad">바꿔야 하나요?</span></h2>
 <div class="why-grid rv-group">
 <div><p class="no">01</p><h3>심평원 집중 환수</h3><p>급여·비급여 혼합 처방의 치료 목적과 사용 근거를 엄격히 심사합니다. 지금은 괜찮아도 1년 뒤는 모릅니다.</p></div>
 <div><p class="no">02</p><h3>5세대 실손 · 관리급여</h3><p>도수·체외충격파·일부 주사 치료의 보험 기준이 강화되며 예약 감소와 환자 이탈이 늘고 있습니다.</p></div>
@@ -316,11 +357,12 @@ tbody tr:hover td:last-child{background:#DCE8FB}
 </div></section>
 
 <section class="compare" id="compare"><div class="wrap">
-<h2 class="h2 rv">피델리티를 만나면<br>무엇이 달라지나요?</h2>
+<p class="eyebrow rv">BEFORE &amp; AFTER</p>
+<h2 class="h2 rv">피델리티를 만나면<br><span class="grad">무엇이 달라지나요?</span></h2>
 <div class="table-box rv">
 <table>
 <thead><tr><th scope="col">항목</th><th scope="col">지금 (감으로 하는 처방)</th><th scope="col">피델리티 IV 솔루션</th></tr></thead>
-<tbody>
+<tbody class="rv-group">
 <tr><th scope="row">처방 조합</th><td>원장님 경험과 감으로 결정</td><td>식약처 허가 기준에 맞는 수액 조합 세팅</td></tr>
 <tr><th scope="row">처방 코드</th><td>청구 불가 항목이 섞여 있음</td><td>적응증 기반, 실손 청구 가능한 코드로 구조화</td></tr>
 <tr><th scope="row">처방 방법</th><td>매번 조합을 찾아 입력</td><td>EMR에서 ONE클릭 처방</td></tr>
@@ -333,24 +375,26 @@ tbody tr:hover td:last-child{background:#DCE8FB}
 </div></section>
 
 <section class="steps" id="steps"><div class="wrap">
+<p class="eyebrow light rv">PROCESS</p>
 <h2 class="h2 rv">무료 상담부터 직원 교육까지</h2>
 <ol class="step-list rv-group">
-<li class="first"><span>STEP 01 · 무료</span><b>무료 방문 상담</b></li>
+<li><span>STEP 01 · 무료</span><b>무료 방문 상담</b></li>
 <li><span>STEP 02</span><b>IVNT 진단 및 논의</b></li>
 <li><span>STEP 03</span><b>프로토콜 구성</b></li>
 <li><span>STEP 04</span><b>수가 산정 · EMR 적용</b></li>
 <li><span>STEP 05</span><b>원장님 안내 · 직원 교육</b></li>
 <li><span>STEP 06</span><b>서류 · 홍보 자료 제공</b></li>
 </ol>
+<div class="step-bar rv" aria-hidden="true"><i></i></div>
 <div class="hosp rv">
-<b>도입 병원</b>
-<span>반월당역 외과</span><span>명덕역 신경외과</span><span>상인역 마취통증의학과</span><span>만촌역 마취통증의학과</span><span>죽전역 재활의학과</span><span>이수역 정형외과</span><span>당산역 정형외과</span><span>산성역 내과</span>
-<em>외 대구·서울·경기 총 13곳</em>
+<div class="hosp-head"><b>도입 병원</b><em>대구 · 서울 · 경기 총 13곳 계약 완료 (일부 공개)</em></div>
+<div class="marquee"><div class="track"><div class="set"><span><small>대구</small>반월당역 외과</span><span><small>대구</small>명덕역 신경외과</span><span><small>대구</small>상인역 마취통증의학과</span><span><small>대구</small>만촌역 마취통증의학과</span><span><small>대구</small>죽전역 재활의학과</span><span><small>서울</small>이수역 정형외과</span><span><small>서울</small>당산역 정형외과</span><span><small>경기</small>산성역 내과</span></div><div class="set" aria-hidden="true"><span><small>대구</small>반월당역 외과</span><span><small>대구</small>명덕역 신경외과</span><span><small>대구</small>상인역 마취통증의학과</span><span><small>대구</small>만촌역 마취통증의학과</span><span><small>대구</small>죽전역 재활의학과</span><span><small>서울</small>이수역 정형외과</span><span><small>서울</small>당산역 정형외과</span><span><small>경기</small>산성역 내과</span></div></div></div>
 </div>
 </div></section>
 
 <section class="faq" id="faq"><div class="wrap">
-<h2 class="h2 rv">자주 묻는<br>질문</h2>
+<div class="faq-title"><p class="eyebrow rv">FAQ</p>
+<h2 class="h2 rv">자주 묻는<br>질문</h2></div>
 <div class="faq-list rv-group">
 <div class="faq-item open"><button type="button" aria-expanded="true">상담 비용이 정말 무료인가요?<i>−</i></button><p>네. 현재 처방 구조를 함께 점검하는 상담은 무료입니다. 부담 없이 신청해 주세요.</p></div>
 <div class="faq-item"><button type="button" aria-expanded="false">수액 치료도 실손보험 청구가 되나요?<i>+</i></button><p>치료 목적에 맞는 처방이라면 가능합니다. 병명, 치료 목적, 적응증에 맞게 처방을 세팅하면 환자는 정당하게 보장받고 병원은 안전하게 진료 구조를 유지할 수 있습니다.</p></div>
@@ -402,6 +446,17 @@ if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: red
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); e.target.querySelectorAll('.count').forEach(countUp); io.unobserve(e.target); } }); },{threshold:.15, rootMargin:'0px 0px -40px 0px'});
   document.querySelectorAll('.rv,.rv-group').forEach(function(el){ io.observe(el); });
 } else { document.querySelectorAll('.rv,.rv-group').forEach(function(el){ el.classList.add('in'); }); }
+
+
+/* steps: light up one card at a time */
+(function(){
+  var lis=[].slice.call(document.querySelectorAll('.step-list li')), bar=document.querySelector('.step-bar i'), i=-1, timer=null;
+  function tick(){ i=(i+1)%lis.length; lis.forEach(function(li,k){ li.classList.toggle('on',k===i); li.classList.toggle('done',k<i); }); bar.style.width=((i+1)/lis.length*100)+'%'; }
+  function start(){ if(!timer){ tick(); timer=setInterval(tick,1600); } }
+  function stop(){ clearInterval(timer); timer=null; }
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ lis[0].classList.add('on'); bar.style.width='100%'; return; }
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es[0].isIntersecting?start():stop(); },{threshold:.3}).observe(document.querySelector('.steps')); } else start();
+})();
 
 document.querySelectorAll('.faq-item button').forEach(function(b){
   b.addEventListener('click', function(){
