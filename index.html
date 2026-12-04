@@ -247,7 +247,40 @@ nav.gnb a:hover:after{transform:scaleX(1)}
 .final .wrap{position:relative;z-index:1}
 @media (max-width:760px){.dots{-webkit-mask-image:none;mask-image:none;opacity:.5}.set span{padding:10px 16px;font-size:14px}}
 
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.enter>*,.enter-r,.checks li,.rv,.rv-group>*{opacity:1!important;transform:none!important}.eyebrow:before{width:36px}.why-grid:before{transform:scaleX(1)}.marquee{overflow-x:auto}.hero h1 s.strike:after{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.enter>*,.enter-r,.checks li,.rv,.rv-group>*{opacity:1!important;transform:none!important}.eyebrow:before{width:36px}.why-grid:before{transform:scaleX(1)}.marquee{overflow-x:auto}.bars i{height:calc(var(--h) * 0.8)!important}.hero h1 s.strike:after{transform:scaleX(1)}}
+
+
+/* summary + revenue */
+.summary{padding:88px 0;border-bottom:1px solid #EEF1F5}
+.sum-list{margin:40px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.sum-list>div{background:#F4F7FB;border-radius:20px;padding:30px 30px 32px;transition:transform .25s,box-shadow .25s}
+.sum-list>div:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,40,85,.1)}
+.sum-list dt{display:inline-block;font-size:14px;font-weight:800;color:#fff;background:#1A5FD0;border-radius:999px;padding:6px 14px}
+.sum-list dd{margin:16px 0 0;font-size:17px;line-height:1.7;color:#334155}
+.sum-list strong{color:#002855}
+.rev{position:relative;overflow:hidden;background:radial-gradient(800px 420px at 90% 10%,rgba(47,123,240,.35),transparent 70%),#002855;color:#fff}
+.rev .wrap{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+.rev .h2{color:#fff}
+.rev-copy{flex:1 1 440px;min-width:0}
+.rev-desc{margin:20px 0 0;font-size:18px;line-height:1.7;color:#C7D5EA}
+.rev-stats{display:flex;flex-wrap:wrap;gap:40px;margin-top:40px}
+.rev-stats b{display:block;font-size:56px;font-weight:900;line-height:1;letter-spacing:-.03em;background:linear-gradient(90deg,#fff,#8DB6F5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rev-stats b small{font-size:24px}
+.rev-stats>div>span{display:block;margin-top:10px;font-size:14px;line-height:1.6;color:#8FA3C2}
+.rev-card{flex:1 1 420px;min-width:0;margin:0;background:#fff;color:#0F172A;border-radius:24px;padding:32px 32px 24px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.rev-card figcaption{font-size:17px;font-weight:800;color:#002855}
+.bars{display:flex;gap:24px;align-items:flex-end;height:240px;margin-top:24px;padding:0 8px;border-bottom:1px solid #E2E8F0}
+.bars>div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:10px}
+.bars em{font-style:normal;font-size:15px;font-weight:800;color:#64748B}
+.bars i{display:block;width:100%;max-width:88px;height:0;border-radius:12px 12px 4px 4px;background:#C9D8F0;transition:height 1.2s cubic-bezier(.2,.7,.2,1)}
+.bars .hi em{color:#1A5FD0;font-size:17px}
+.bars .hi i{background:linear-gradient(180deg,#2F7BF0,#1A5FD0)}
+.rev-card.in .bars i{height:calc(var(--h) * 0.8)}
+.rev-card.in .bars>div:nth-child(2) i{transition-delay:.15s}.rev-card.in .bars>div.hi i{transition-delay:.3s}
+.bars span{font-size:13px;color:#64748B;margin-bottom:-30px;padding-bottom:4px}
+.bars>div{padding-bottom:0}
+.rev-note{margin:40px 0 0;font-size:12.5px;color:#94A3B8}
+@media (max-width:760px){.sum-list{grid-template-columns:1fr}.summary{padding:64px 0}.rev-stats b{font-size:44px}.rev-card{padding:24px 20px 18px}.bars{height:200px;gap:14px}}
 
 /* tablet / mobile */
 @media (max-width:1080px){
@@ -296,7 +329,7 @@ nav.gnb a:hover:after{transform:scaleX(1)}
 <header><div class="wrap">
 <a class="logo" href="#top" aria-label="피델리티 솔루션 처음으로"><img src="assets/logo.png" alt="FIDELITY SOLUTION" width="755" height="182"></a>
 <nav class="gnb" aria-label="주요 메뉴">
-<a href="#why">왜 필요한가요</a><a href="#compare">무엇이 달라지나요</a><a href="#steps">진행 과정</a><a href="#faq">FAQ</a>
+<a href="#result">도입 성과</a><a href="#why">왜 필요한가요</a><a href="#compare">무엇이 달라지나요</a><a href="#steps">진행 과정</a><a href="#faq">FAQ</a>
 </nav>
 <div class="hbtns">
 <a class="btn kakao pill" href="#" data-kakao target="_blank" rel="noopener">카카오톡 문의</a>
@@ -339,20 +372,44 @@ nav.gnb a:hover:after{transform:scaleX(1)}
 </div>
 </section>
 
-<div class="numbers" aria-label="도입 현황"><div class="wrap rv-group">
-<div><b><span class="count" data-to="13">13</span><small>곳</small></b><span>계약 완료 병원</span></div>
-<div><b><span class="count" data-to="3">3</span><small>곳</small></b><span>계약 진행 중</span></div>
-<div><b><span class="count" data-to="3">3</span><small>종</small></b><span>주요 EMR 호환</span></div>
-<div><b><span class="count" data-to="6">6</span><small>곳</small></b><span>상담 요청 병원</span></div>
-</div></div>
+<section class="summary" aria-label="한눈에 보기"><div class="wrap">
+<p class="eyebrow rv">SUMMARY</p>
+<h2 class="h2 rv">피델리티 IV 솔루션, <span class="grad">한눈에</span></h2>
+<dl class="sum-list rv-group">
+<div><dt>무엇을</dt><dd>수액 처방을 병명·적응증·식약처 허가 기준에 맞춰 <strong>실손 청구가 가능한 구조</strong>로 다시 짭니다.</dd></div>
+<div><dt>어떻게</dt><dd>방문 진단 → 프로토콜·처방 코드 설계 → <strong>EMR ONE클릭 세팅</strong> → 직원 교육까지 한 번에 진행합니다.</dd></div>
+<div><dt>결과</dt><dd>환수 걱정 없는 처방, 정당하게 환급받는 환자, 그리고 <strong>늘어나는 IV 매출</strong>.</dd></div>
+</dl>
+</div></section>
+
+<section class="rev" id="result"><div class="wrap">
+<div class="rev-copy">
+<p class="eyebrow light rv">RESULT</p>
+<h2 class="h2 rv">처방 구조만 바꿔도<br>매출이 달라집니다.</h2>
+<p class="rev-desc rv">이미 하고 있던 수액 처방을 기준에 맞게 다시 설계한 결과입니다.</p>
+<div class="rev-stats rv-group">
+<div><b>+<span class="count" data-to="16">16</span><small>%</small></b><span>IV 매출 증가<br>(25년 3분기 → 26년 1분기)</span></div>
+<div><b><span class="count" data-to="1393">1,393</span><small>만원</small></b><span>26년 1분기<br>분기 IV 매출</span></div>
+</div>
+</div>
+<figure class="rev-card rv" aria-label="적용 병원 분기별 IV 매출: 2025년 3분기 1,199만원, 4분기 1,063만원, 2026년 1분기 1,393만원">
+<figcaption>적용 병원 분기별 IV 매출</figcaption>
+<div class="bars">
+<div><em>1,199만</em><i style="--h:86%"></i><span>25년 3Q</span></div>
+<div><em>1,063만</em><i style="--h:76%"></i><span>25년 4Q</span></div>
+<div class="hi"><em>1,393만</em><i style="--h:100%"></i><span>26년 1Q</span></div>
+</div>
+<p class="rev-note">* 솔루션을 적용한 병원 1곳의 실제 EMR 매출 자료 기준</p>
+</figure>
+</div></section>
 
 <section id="why"><div class="wrap">
 <p class="eyebrow rv">WHY NOW</p>
 <h2 class="h2 rv">왜 지금 처방 구조를<br><span class="grad">바꿔야 하나요?</span></h2>
 <div class="why-grid rv-group">
-<div><p class="no">01</p><h3>심평원 집중 환수</h3><p>급여·비급여 혼합 처방의 치료 목적과 사용 근거를 엄격히 심사합니다. 지금은 괜찮아도 1년 뒤는 모릅니다.</p></div>
-<div><p class="no">02</p><h3>5세대 실손 · 관리급여</h3><p>도수·체외충격파·일부 주사 치료의 보험 기준이 강화되며 예약 감소와 환자 이탈이 늘고 있습니다.</p></div>
-<div><p class="no">03</p><h3>보험 기준으로 고르는 환자</h3><p>환자들은 보험 적용 여부를 보고 치료를 선택합니다. 치료 목적이 맞다면 환자도 돌려받아야 합니다.</p></div>
+<div><p class="no">01</p><h3>심평원 집중 환수</h3><p>혼합 처방의 치료 목적과 근거를 엄격히 심사합니다. 지금 괜찮아도 1년 뒤는 모릅니다.</p></div>
+<div><p class="no">02</p><h3>5세대 실손 · 관리급여</h3><p>보험 기준이 강화되면서 예약 감소와 환자 이탈이 늘고 있습니다.</p></div>
+<div><p class="no">03</p><h3>보험 기준으로 고르는 환자</h3><p>환자는 보험 적용 여부를 보고 병원을 고릅니다.</p></div>
 </div>
 </div></section>
 
@@ -387,7 +444,7 @@ nav.gnb a:hover:after{transform:scaleX(1)}
 </ol>
 <div class="step-bar rv" aria-hidden="true"><i></i></div>
 <div class="hosp rv">
-<div class="hosp-head"><b>도입 병원</b><em>대구 · 서울 · 경기 총 13곳 계약 완료 (일부 공개)</em></div>
+<div class="hosp-head"><b>도입 병원</b><em>대구 · 서울 · 경기 (일부 공개)</em></div>
 <div class="marquee"><div class="track"><div class="set"><span><small>대구</small>반월당역 외과</span><span><small>대구</small>명덕역 신경외과</span><span><small>대구</small>상인역 마취통증의학과</span><span><small>대구</small>만촌역 마취통증의학과</span><span><small>대구</small>죽전역 재활의학과</span><span><small>서울</small>이수역 정형외과</span><span><small>서울</small>당산역 정형외과</span><span><small>경기</small>산성역 내과</span></div><div class="set" aria-hidden="true"><span><small>대구</small>반월당역 외과</span><span><small>대구</small>명덕역 신경외과</span><span><small>대구</small>상인역 마취통증의학과</span><span><small>대구</small>만촌역 마취통증의학과</span><span><small>대구</small>죽전역 재활의학과</span><span><small>서울</small>이수역 정형외과</span><span><small>서울</small>당산역 정형외과</span><span><small>경기</small>산성역 내과</span></div></div></div>
 </div>
 </div></section>
@@ -441,7 +498,7 @@ document.querySelectorAll('a[href="#top"]').forEach(function(a){
 var hd=document.querySelector('header');
 addEventListener('scroll',function(){ hd.classList.toggle('scrolled', scrollY>10); },{passive:true});
 /* reveal + count-up */
-function countUp(el){ var to=+el.dataset.to, t0=null; function f(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/1200,1); el.textContent=Math.round(to*(1-Math.pow(1-p,3))); if(p<1)requestAnimationFrame(f); } el.textContent='0'; requestAnimationFrame(f); }
+function countUp(el){ var to=+el.dataset.to, t0=null; function f(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/1200,1); el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString('ko-KR'); if(p<1)requestAnimationFrame(f); } el.textContent='0'; requestAnimationFrame(f); }
 if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); e.target.querySelectorAll('.count').forEach(countUp); io.unobserve(e.target); } }); },{threshold:.15, rootMargin:'0px 0px -40px 0px'});
   document.querySelectorAll('.rv,.rv-group').forEach(function(el){ io.observe(el); });
