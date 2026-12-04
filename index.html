@@ -279,7 +279,13 @@ nav.gnb a:hover:after{transform:scaleX(1)}
 .rev-card.in .bars>div:nth-child(2) i{transition-delay:.15s}.rev-card.in .bars>div.hi i{transition-delay:.3s}
 .bars span{font-size:13px;color:#64748B;margin-bottom:-30px;padding-bottom:4px}
 .bars>div{padding-bottom:0}
-.rev-note{margin:40px 0 0;font-size:12.5px;color:#94A3B8}
+.rev-desc strong{color:#fff}
+.rev-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:#1A5FD0;background:#EAF1FC;border-radius:999px;padding:6px 12px}
+.rev-src{margin-top:40px;display:flex;gap:12px;align-items:flex-start;background:#F4F7FB;border-radius:14px;padding:14px 16px}
+.rev-src b{flex:none;font-size:12px;font-weight:800;color:#fff;background:#002855;border-radius:6px;padding:3px 8px;margin-top:1px}
+.rev-src p{margin:0;font-size:13.5px;line-height:1.7;color:#475569}
+.rev-src strong{color:#002855}
 @media (max-width:760px){.sum-list{grid-template-columns:1fr}.summary{padding:64px 0}.rev-stats b{font-size:44px}.rev-card{padding:24px 20px 18px}.bars{height:200px;gap:14px}}
 
 /* tablet / mobile */
@@ -386,20 +392,20 @@ nav.gnb a:hover:after{transform:scaleX(1)}
 <div class="rev-copy">
 <p class="eyebrow light rv">RESULT</p>
 <h2 class="h2 rv">처방 구조만 바꿔도<br>매출이 달라집니다.</h2>
-<p class="rev-desc rv">이미 하고 있던 수액 처방을 기준에 맞게 다시 설계한 결과입니다.</p>
+<p class="rev-desc rv">이미 하고 있던 수액 처방을 기준에 맞게 다시 설계한 결과입니다.<br>아래 숫자는 모두 <strong>실제 적용 병원의 EMR 매출 자료</strong>에서 가져왔습니다.</p>
 <div class="rev-stats rv-group">
-<div><b>+<span class="count" data-to="16">16</span><small>%</small></b><span>IV 매출 증가<br>(25년 3분기 → 26년 1분기)</span></div>
-<div><b><span class="count" data-to="1393">1,393</span><small>만원</small></b><span>26년 1분기<br>분기 IV 매출</span></div>
+<div><b>+<span class="count" data-to="16">16</span><small>%</small></b><span>같은 병원 IV 매출 증가율<br>25년 3분기 대비 26년 1분기</span></div>
+<div><b><span class="count" data-to="1393">1,393</span><small>만원</small></b><span>26년 1분기 한 분기<br>IV 매출</span></div>
 </div>
 </div>
 <figure class="rev-card rv" aria-label="적용 병원 분기별 IV 매출: 2025년 3분기 1,199만원, 4분기 1,063만원, 2026년 1분기 1,393만원">
-<figcaption>적용 병원 분기별 IV 매출</figcaption>
+<div class="rev-head"><figcaption>적용 병원 분기별 IV 매출</figcaption><span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>실제 EMR 데이터</span></div>
 <div class="bars">
 <div><em>1,199만</em><i style="--h:86%"></i><span>25년 3Q</span></div>
 <div><em>1,063만</em><i style="--h:76%"></i><span>25년 4Q</span></div>
 <div class="hi"><em>1,393만</em><i style="--h:100%"></i><span>26년 1Q</span></div>
 </div>
-<p class="rev-note">* 솔루션을 적용한 병원 1곳의 실제 EMR 매출 자료 기준</p>
+<div class="rev-src"><b>근거</b><p>피델리티 IV 솔루션을 적용한 병원 1곳의 EMR 매출 자료입니다. 25년 3분기 <strong>11,985,500원</strong> → 26년 1분기 <strong>13,927,500원</strong>으로 <strong>16.2%</strong> 늘었습니다.</p></div>
 </figure>
 </div></section>
 
