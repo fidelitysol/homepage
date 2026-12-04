@@ -276,7 +276,9 @@ nav.gnb a:hover:after{transform:scaleX(1)}
 .bars .hi em{color:#1A5FD0;font-size:17px}
 .bars .hi i{background:linear-gradient(180deg,#2F7BF0,#1A5FD0)}
 .rev-card.in .bars i{height:calc(var(--h) * 0.8)}
-.rev-card.in .bars>div:nth-child(2) i{transition-delay:.15s}.rev-card.in .bars>div.hi i{transition-delay:.3s}
+.bars>div.arrow{flex:0 0 auto;justify-content:center;gap:6px;padding-bottom:60px;opacity:0;transform:translateX(-10px);transition:opacity .6s .9s,transform .6s .9s}
+.bars .arrow b{font-size:15px;font-weight:900;color:#1A5FD0;background:#EAF1FC;border-radius:999px;padding:5px 12px}
+.rev-card.in .bars .arrow{opacity:1;transform:none}.rev-card.in .bars>div.hi i{transition-delay:.3s}
 .bars span{font-size:13px;color:#64748B;margin-bottom:-30px;padding-bottom:4px}
 .bars>div{padding-bottom:0}
 .rev-desc strong{color:#fff}
@@ -398,12 +400,12 @@ nav.gnb a:hover:after{transform:scaleX(1)}
 <div><b><span class="count" data-to="1393">1,393</span><small>만원</small></b><span>26년 1분기 한 분기<br>IV 매출</span></div>
 </div>
 </div>
-<figure class="rev-card rv" aria-label="적용 병원 분기별 IV 매출: 2025년 3분기 1,199만원, 4분기 1,063만원, 2026년 1분기 1,393만원">
-<div class="rev-head"><figcaption>적용 병원 분기별 IV 매출</figcaption><span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>실제 EMR 데이터</span></div>
+<figure class="rev-card rv" aria-label="적용 병원 IV 매출 비교: 2025년 3분기 1,199만원에서 2026년 1분기 1,393만원으로 16.2% 증가">
+<div class="rev-head"><figcaption>적용 병원 IV 매출 비교</figcaption><span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>실제 EMR 데이터</span></div>
 <div class="bars">
-<div><em>1,199만</em><i style="--h:86%"></i><span>25년 3Q</span></div>
-<div><em>1,063만</em><i style="--h:76%"></i><span>25년 4Q</span></div>
-<div class="hi"><em>1,393만</em><i style="--h:100%"></i><span>26년 1Q</span></div>
+<div><em>1,199만</em><i style="--h:86%"></i><span>25년 3분기</span></div>
+<div class="arrow" aria-hidden="true"><b>+16.2%</b><svg width="56" height="20" viewBox="0 0 56 20" fill="none" stroke="#1A5FD0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h50M44 3l8 7-8 7"/></svg></div>
+<div class="hi"><em>1,393만</em><i style="--h:100%"></i><span>26년 1분기</span></div>
 </div>
 <div class="rev-src"><b>근거</b><p>피델리티 IV 솔루션을 적용한 병원 1곳의 EMR 매출 자료입니다. 25년 3분기 <strong>11,985,500원</strong> → 26년 1분기 <strong>13,927,500원</strong>으로 <strong>16.2%</strong> 늘었습니다.</p></div>
 </figure>
